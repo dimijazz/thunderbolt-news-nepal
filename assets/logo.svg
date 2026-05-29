@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Thunderbolt News Nepal logo</title>
+  <desc id="desc">A shield, lightning bolt, mountain line, and press eye mark for Thunderbolt News Nepal.</desc>
+  <defs>
+    <linearGradient id="bolt" x1="158" y1="70" x2="360" y2="455" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffdf6e"/>
+      <stop offset=".45" stop-color="#ff9b1a"/>
+      <stop offset="1" stop-color="#e3292f"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="74" y1="58" x2="438" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5f7fb"/>
+      <stop offset=".38" stop-color="#8ba0b7"/>
+      <stop offset="1" stop-color="#16202c"/>
+    </linearGradient>
+  </defs>
+  <path fill="#07090d" d="M256 22 64 92v142c0 118 74 209 192 256 118-47 192-138 192-256V92L256 22Z"/>
+  <path fill="none" stroke="url(#steel)" stroke-width="18" d="M256 44 86 106v126c0 104 63 184 170 229 107-45 170-125 170-229V106L256 44Z"/>
+  <path fill="url(#bolt)" d="M287 56 132 284h101l-24 166 171-245H275l12-149Z"/>
+  <path fill="#fff7d4" d="M165 263h94l-13 91 87-125H238l7-86-80 120Z" opacity=".42"/>
+  <path fill="#f5f7fb" d="M118 185h275l-31 34-44-28-41 34-42-61-40 44-33-22-31 33-13-34Z"/>
+  <path fill="#07090d" d="M146 315c30-32 67-48 110-48s80 16 110 48c-30 32-67 48-110 48s-80-16-110-48Z"/>
+  <circle cx="256" cy="315" r="34" fill="#f5f7fb"/>
+  <circle cx="256" cy="315" r="14" fill="#e3292f"/>
+</svg>

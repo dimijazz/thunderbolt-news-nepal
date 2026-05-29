@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thunderbolt News Nepal is a bilingual investigative news homepage built for evidence-led public interest reporting.">
+  <title>Thunderbolt News Nepal | Investigations That Strike</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Serif+Devanagari:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f6f8fb;
+      --muted: #a8b2c2;
+      --quiet: #718095;
+      --night: #07090d;
+      --panel: #101621;
+      --panel-2: #151b26;
+      --line: rgba(255, 255, 255, .13);
+      --red: #e3292f;
+      --red-2: #ff4a52;
+      --amber: #ffb224;
+      --gold: #ffdf6e;
+      --cyan: #37d7ff;
+      --green: #38d996;
+      --shadow: 0 26px 80px rgba(0, 0, 0, .45);
+      --radius: 8px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(227, 41, 47, .14), transparent 28rem),
+        radial-gradient(circle at 84% 18%, rgba(55, 215, 255, .09), transparent 24rem),
+        linear-gradient(180deg, #07090d 0%, #0b1017 44%, #080b11 100%);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 72%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: .8rem clamp(1rem, 3vw, 2.5rem);
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 9, 13, .86);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      min-width: 13rem;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .brand-name {
+      display: grid;
+      gap: .08rem;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-name strong {
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      letter-spacing: .08em;
+    }
+
+    .brand-name span {
+      color: var(--amber);
+      font-size: .62rem;
+      font-weight: 900;
+      letter-spacing: .22em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(.75rem, 2vw, 1.8rem);
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      padding: .65rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color .25s var(--ease), border-color .25s var(--ease);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+      border-color: var(--red);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .lang-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      width: 6.5rem;
+      padding: .18rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .05);
+      border-radius: 999px;
+    }
+
+    .lang-toggle button {
+      min-height: 2rem;
+      border: 0;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .lang-toggle button.active {
+      color: #080b11;
+      background: var(--gold);
+    }
+
+    .secure-link {
+      min-height: 2.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      padding: 0 .95rem;
+      border: 1px solid rgba(255, 178, 36, .45);
+      background: linear-gradient(135deg, rgba(255, 178, 36, .18), rgba(227, 41, 47, .22));
+      color: var(--ink);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-radius: 999px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 74px);
+      display: grid;
+      align-items: stretch;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.08) contrast(1.08);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(7, 9, 13, .95) 0%, rgba(7, 9, 13, .78) 39%, rgba(7, 9, 13, .35) 72%, rgba(7, 9, 13, .76) 100%),
+        linear-gradient(180deg, rgba(7, 9, 13, .25) 0%, rgba(7, 9, 13, .62) 73%, #07090d 100%);
+    }
+
+    .strike {
+      position: absolute;
+      top: -18vh;
+      left: 58%;
+      z-index: -1;
+      width: clamp(5rem, 10vw, 9rem);
+      height: 84vh;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 223, 110, .98) 35%, rgba(227, 41, 47, .8) 66%, transparent 100%);
+      clip-path: polygon(54% 0, 74% 0, 55% 39%, 78% 39%, 35% 100%, 47% 52%, 27% 52%);
+      filter: blur(.3px) drop-shadow(0 0 22px rgba(255, 178, 36, .86));
+      opacity: .9;
+      animation: pulse 4.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 70%, 100% { opacity: .28; transform: translateY(-2%) scaleY(.98); }
+      74%, 78% { opacity: .96; transform: translateY(0) scaleY(1.02); }
+      82% { opacity: .48; }
+    }
+
+    .hero-inner {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: clamp(4rem, 8vw, 7.2rem) clamp(1rem, 4vw, 4rem) 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(20rem, .62fr);
+      align-items: end;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.15rem;
+      color: var(--gold);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 2.7rem;
+      height: 2px;
+      background: var(--red);
+      box-shadow: 0 0 16px rgba(227, 41, 47, .9);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: clamp(4.2rem, 12vw, 10.5rem);
+      line-height: .78;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .np h1,
+    .np .nepali-serif {
+      font-family: "Noto Serif Devanagari", serif;
+    }
+
+    .np h1 {
+      max-width: 14ch;
+      font-size: clamp(3.05rem, 8.2vw, 7.4rem);
+      line-height: 1.08;
+    }
+
+    .np .section h2,
+    .np .callout h2 {
+      line-height: 1.12;
+    }
+
+    .deck {
+      max-width: 48rem;
+      margin: 1.45rem 0 0;
+      color: #dbe2ef;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      line-height: 1.55;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      min-height: 3.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: 0 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: .76rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, .35);
+      background: rgba(255,255,255,.1);
+    }
+
+    .btn-primary {
+      color: #080b11;
+      background: linear-gradient(135deg, var(--gold), var(--amber) 48%, var(--red-2));
+      border-color: transparent;
+      box-shadow: 0 18px 48px rgba(227, 41, 47, .28);
+    }
+
+    .hero-panel {
+      align-self: end;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius);
+      background: rgba(10, 14, 22, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--quiet);
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      color: var(--green);
+    }
+
+    .live-dot::before {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .lead-file {
+      padding: 1.15rem;
+    }
+
+    .lead-file h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .lead-file p {
+      margin: .8rem 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .file-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .file-meta div {
+      min-height: 5.3rem;
+      display: grid;
+      align-content: center;
+      gap: .28rem;
+      padding: .85rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .file-meta div:last-child {
+      border-right: 0;
+    }
+
+    .file-meta strong {
+      color: var(--gold);
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1;
+    }
+
+    .file-meta span {
+      color: var(--quiet);
+      font-size: .66rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .ticker {
+      border-block: 1px solid var(--line);
+      background: #0b0f16;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 34s linear infinite;
+    }
+
+    .ticker span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3.15rem;
+      padding: 0 1.35rem;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker b {
+      color: var(--amber);
+      margin-right: .5rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1rem, 4vw, 4rem);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(18rem, .45fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: end;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      margin: 0 0 .7rem;
+      color: var(--red-2);
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5.8rem);
+      line-height: .88;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr .85fr;
+      gap: 1rem;
+    }
+
+    .story-card {
+      min-height: 21rem;
+      display: grid;
+      align-content: end;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        var(--panel);
+      box-shadow: 0 18px 60px rgba(0,0,0,.26);
+    }
+
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .56;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 178, 36, .28), transparent 18rem),
+        linear-gradient(135deg, rgba(227, 41, 47, .18), transparent 58%);
+    }
+
+    .story-card::after {
+      content: "";
+      position: absolute;
+      right: -4rem;
+      top: -4rem;
+      width: 12rem;
+      height: 12rem;
+      border: 1px solid rgba(255,255,255,.17);
+      transform: rotate(18deg);
+    }
+
+    .story-card.feature {
+      min-height: 30rem;
+      grid-row: span 2;
+      background:
+        linear-gradient(180deg, transparent, rgba(7,9,13,.72)),
+        url("assets/thunderbolt-hero.png") center / cover,
+        var(--panel);
+    }
+
+    .story-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .label-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-bottom: .75rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.65rem;
+      padding: 0 .55rem;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      background: rgba(7, 9, 13, .52);
+      color: var(--gold);
+      font-size: .64rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .story-card h3 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.4vw, 2.4rem);
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    .story-card p {
+      margin: .75rem 0 0;
+      color: #c7d1df;
+      line-height: 1.58;
+    }
+
+    .split-band {
+      background:
+        linear-gradient(90deg, rgba(227, 41, 47, .13), rgba(55, 215, 255, .08)),
+        #0b1018;
+      border-block: 1px solid var(--line);
+    }
+
+    .evidence-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(21rem, .42fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .vault {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 9, 13, .74);
+      overflow: hidden;
+    }
+
+    .vault-row {
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 1fr) 8rem;
+      gap: 1rem;
+      align-items: center;
+      min-height: 6.2rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .vault-row:last-child {
+      border-bottom: 0;
+    }
+
+    .case-id {
+      color: var(--cyan);
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+
+    .vault-row h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.18;
+    }
+
+    .vault-row p {
+      margin: .35rem 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0 .65rem;
+      border-radius: 999px;
+      color: #071009;
+      background: var(--green);
+      font-size: .62rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .briefing {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .briefing-card {
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.055);
+    }
+
+    .briefing-card strong {
+      display: block;
+      color: var(--gold);
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+
+    .briefing-card span {
+      display: block;
+      margin-top: .5rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .method {
+      min-height: 15rem;
+      padding: 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .method svg {
+      width: 2.2rem;
+      height: 2.2rem;
+      margin-bottom: 1.6rem;
+      color: var(--amber);
+    }
+
+    .method h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .method p {
+      margin: .7rem 0 0;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .data-wall {
+      display: grid;
+      grid-template-columns: .62fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .big-stat {
+      display: grid;
+      align-content: end;
+      min-height: 32rem;
+      padding: 1.4rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 178, 36, .32);
+      background:
+        linear-gradient(180deg, rgba(255, 178, 36, .14), rgba(227, 41, 47, .12)),
+        #111015;
+    }
+
+    .big-stat strong {
+      color: var(--gold);
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: clamp(5rem, 12vw, 10rem);
+      line-height: .82;
+    }
+
+    .big-stat span {
+      margin-top: 1rem;
+      color: var(--ink);
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .big-stat p {
+      max-width: 34rem;
+      margin: 1rem 0 0;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .chart {
+      display: grid;
+      align-content: end;
+      gap: .8rem;
+      min-height: 32rem;
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #0d131c;
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 7.4rem 1fr 3.5rem;
+      gap: .75rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .bar-line {
+      height: 1.2rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow: hidden;
+    }
+
+    .bar-line i {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--red));
+      border-radius: inherit;
+    }
+
+    .callout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: clamp(1.4rem, 4vw, 2.2rem);
+      border: 1px solid rgba(255, 223, 110, .32);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(255, 223, 110, .12), rgba(227, 41, 47, .14)),
+        #0b1018;
+    }
+
+    .callout h2 {
+      margin: 0;
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: clamp(2.3rem, 5vw, 4.7rem);
+      line-height: .9;
+      text-transform: uppercase;
+    }
+
+    .callout p {
+      max-width: 54rem;
+      margin: .8rem 0 0;
+      color: var(--muted);
+      line-height: 1.66;
+    }
+
+    .footer {
+      padding: 3rem clamp(1rem, 4vw, 4rem);
+      border-top: 1px solid var(--line);
+      background: #05070a;
+    }
+
+    .footer-inner {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      color: var(--quiet);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    .footer-mark {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--ink);
+      font-family: Rajdhani, Inter, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .footer-mark img {
+      width: 2.8rem;
+      height: 2.8rem;
+    }
+
+    [data-i18n-np] {
+      transition: opacity .2s var(--ease);
+    }
+
+    body:not(.np) [data-i18n-np] {
+      display: none;
+    }
+
+    body.np [data-i18n-en] {
+      display: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .nav {
+        display: none;
+      }
+
+      .hero-inner,
+      .section-header,
+      .evidence-layout,
+      .data-wall {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        max-width: 42rem;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .story-card.feature {
+        grid-column: 1 / -1;
+        min-height: 26rem;
+      }
+
+      .method-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding-top: 3rem;
+      }
+
+      .hero-panel {
+        width: 100%;
+      }
+
+      .file-meta,
+      .story-grid,
+      .method-grid,
+      .callout {
+        grid-template-columns: 1fr;
+      }
+
+      .file-meta div,
+      .file-meta div:last-child {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .file-meta div:last-child {
+        border-bottom: 0;
+      }
+
+      .vault-row {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        justify-self: start;
+      }
+
+      .bar {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Thunderbolt News Nepal home">
+        <img src="assets/logo.svg" alt="Thunderbolt News Nepal logo">
+        <span class="brand-name">
+          <strong>Thunderbolt</strong>
+          <span>News Nepal</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#investigations"><span data-i18n-en>Investigations</span><span data-i18n-np>अनुसन्धान</span></a>
+        <a href="#evidence"><span data-i18n-en>Evidence</span><span data-i18n-np>प्रमाण</span></a>
+        <a href="#method"><span data-i18n-en>Method</span><span data-i18n-np>विधि</span></a>
+        <a href="#data"><span data-i18n-en>Data</span><span data-i18n-np>डाटा</span></a>
+      </nav>
+
+      <div class="actions">
+        <div class="lang-toggle" aria-label="Language toggle">
+          <button class="active" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="np" aria-pressed="false">ने</button>
+        </div>
+        <a class="secure-link" href="#submit"><span data-i18n-en>Secure Tip</span><span data-i18n-np>सुरक्षित सूचना</span></a>
+      </div>
+    </header>
+
+    <section class="hero" id="top" aria-label="Thunderbolt News Nepal hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/thunderbolt-hero.png" alt="">
+      </div>
+      <div class="strike" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span data-i18n-en>Documents first. Power last.</span><span data-i18n-np>पहिले कागजात। त्यसपछि सत्ता।</span></p>
+          <h1>
+            <span data-i18n-en>Truth That Strikes</span>
+            <span data-i18n-np>चट्याङ जस्तै सत्य</span>
+          </h1>
+          <p class="deck">
+            <span data-i18n-en>Thunderbolt News Nepal is built for high-voltage investigations: procurement files, land deals, public money trails, courtroom contradictions, and the hidden networks that shape everyday life.</span>
+            <span data-i18n-np>थन्डरबोल्ट न्यूज नेपाल उच्च-भोल्टेज अनुसन्धानका लागि बनेको हो: खरिद फाइल, जग्गा कारोबार, सार्वजनिक रकमको बाटो, अदालतका विरोधाभास र जनजीवनलाई असर गर्ने अदृश्य सञ्जाल।</span>
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#investigations"><span data-i18n-en>Enter the Dossier</span><span data-i18n-np>डोसियर खोल्नुहोस्</span></a>
+            <a class="btn" href="#method"><span data-i18n-en>How We Verify</span><span data-i18n-np>हामी कसरी प्रमाणित गर्छौं</span></a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Featured investigation">
+          <div class="panel-head">
+            <span data-i18n-en>Featured File</span>
+            <span data-i18n-np>मुख्य फाइल</span>
+            <span class="live-dot"><span data-i18n-en>Tracking</span><span data-i18n-np>ट्र्याकिङ</span></span>
+          </div>
+          <div class="lead-file">
+            <h2>
+              <span data-i18n-en>The Black Ledger: How Public Decisions Disappear Before Citizens Can See Them</span>
+              <span data-i18n-np>कालो लेजर: नागरिकले हेर्नुअघि सार्वजनिक निर्णय कसरी हराउँछन्</span>
+            </h2>
+            <p>
+              <span data-i18n-en>A flagship investigation template for source documents, timeline reconstruction, and contradiction maps.</span>
+              <span data-i18n-np>स्रोत कागजात, समयरेखा पुनर्निर्माण र विरोधाभास नक्साका लागि मुख्य अनुसन्धान ढाँचा।</span>
+            </p>
+          </div>
+          <div class="file-meta">
+            <div><strong>48</strong><span data-i18n-en>Documents</span><span data-i18n-np>कागजात</span></div>
+            <div><strong>12</strong><span data-i18n-en>Witness trails</span><span data-i18n-np>साक्षी संकेत</span></div>
+            <div><strong>06</strong><span data-i18n-en>Open questions</span><span data-i18n-np>खुला प्रश्न</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Editorial ticker">
+      <div class="ticker-track">
+        <span><b>Breaking Format</b><span data-i18n-en>Evidence cards, source logs, and bilingual explainers</span><span data-i18n-np>प्रमाण कार्ड, स्रोत लग र द्विभाषी व्याख्या</span></span>
+        <span><b>Public Interest</b><span data-i18n-en>No rumor. No party line. No anonymous attack.</span><span data-i18n-np>हल्ला होइन। पार्टी लाइन होइन। बेनाम आक्रमण होइन।</span></span>
+        <span><b>Secure Desk</b><span data-i18n-en>Tips are triaged, verified, and legally reviewed</span><span data-i18n-np>सूचना छानिन्छ, प्रमाणित हुन्छ र कानुनी रूपमा समीक्षा हुन्छ</span></span>
+        <span><b>Breaking Format</b><span data-i18n-en>Evidence cards, source logs, and bilingual explainers</span><span data-i18n-np>प्रमाण कार्ड, स्रोत लग र द्विभाषी व्याख्या</span></span>
+        <span><b>Public Interest</b><span data-i18n-en>No rumor. No party line. No anonymous attack.</span><span data-i18n-np>हल्ला होइन। पार्टी लाइन होइन। बेनाम आक्रमण होइन।</span></span>
+        <span><b>Secure Desk</b><span data-i18n-en>Tips are triaged, verified, and legally reviewed</span><span data-i18n-np>सूचना छानिन्छ, प्रमाणित हुन्छ र कानुनी रूपमा समीक्षा हुन्छ</span></span>
+      </div>
+    </div>
+
+    <main>
+      <section class="section" id="investigations">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker"><span data-i18n-en>Investigations</span><span data-i18n-np>अनुसन्धान</span></p>
+            <h2><span data-i18n-en>Files Built Like Evidence</span><span data-i18n-np>प्रमाण जसरी बनेका फाइलहरू</span></h2>
+          </div>
+          <p class="section-intro">
+            <span data-i18n-en>Each home-page story block is designed to expand into a full Veritas-style dossier: allegation, documents, timeline, response, and unanswered questions.</span>
+            <span data-i18n-np>हरेक कथा ब्लकलाई पूर्ण डोसियरमा विस्तार गर्न सकिन्छ: आरोप, कागजात, समयरेखा, प्रतिक्रिया र अनुत्तरित प्रश्नहरू।</span>
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card feature reveal">
+            <div class="story-content">
+              <div class="label-row"><span class="tag">Flagship</span><span class="tag">Public Money</span></div>
+              <h3><span data-i18n-en>Inside the Tender Maze</span><span data-i18n-np>टेन्डर भूलभुलैयाभित्र</span></h3>
+              <p><span data-i18n-en>Where notices changed, bidders vanished, and approval notes arrived before evaluation sheets were complete.</span><span data-i18n-np>जहाँ सूचना बदलियो, बोलपत्रदाता हराए, र मूल्यांकन सकिनुअघि स्वीकृति नोट आइपुग्यो।</span></p>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-content">
+              <div class="label-row"><span class="tag">Land</span><span class="tag">Timeline</span></div>
+              <h3><span data-i18n-en>The Buffer Zone Question</span><span data-i18n-np>बफर जोनको प्रश्न</span></h3>
+              <p><span data-i18n-en>Mapping permits, field reports, and sudden reversals across a contested river corridor.</span><span data-i18n-np>विवादित नदी कोरिडोरमा अनुमति, फिल्ड रिपोर्ट र अचानक उल्टिएका निर्णयहरूको नक्सा।</span></p>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-content">
+              <div class="label-row"><span class="tag">Courts</span><span class="tag">Orders</span></div>
+              <h3><span data-i18n-en>When Letters Outrun Judgments</span><span data-i18n-np>जब पत्रले आदेशलाई उछिन्छ</span></h3>
+              <p><span data-i18n-en>Comparing administrative letters against court language, dates, and jurisdiction boundaries.</span><span data-i18n-np>प्रशासनिक पत्रलाई अदालतको भाषा, मिति र अधिकार क्षेत्रसँग तुलना गर्दै।</span></p>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-content">
+              <div class="label-row"><span class="tag">Tax</span><span class="tag">Ledger</span></div>
+              <h3><span data-i18n-en>The Discount Nobody Explained</span><span data-i18n-np>कसैले नबताएको छुट</span></h3>
+              <p><span data-i18n-en>Following waiver memos, meeting minutes, and the missing public rationale.</span><span data-i18n-np>छुट नोट, बैठक माइन्युट र हराएको सार्वजनिक कारण पछ्याउँदै।</span></p>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-content">
+              <div class="label-row"><span class="tag">Power Map</span><span class="tag">Network</span></div>
+              <h3><span data-i18n-en>The Same Signature Problem</span><span data-i18n-np>उही हस्ताक्षरको समस्या</span></h3>
+              <p><span data-i18n-en>Pattern analysis across high-value files without assuming guilt before documents prove it.</span><span data-i18n-np>कागजातले प्रमाणित गर्नुअघि दोष नठहराई उच्च-मूल्य फाइलमा ढाँचा विश्लेषण।</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="split-band" id="evidence">
+        <div class="section">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker"><span data-i18n-en>Evidence Vault</span><span data-i18n-np>प्रमाण भल्ट</span></p>
+              <h2><span data-i18n-en>Receipts Before Rhetoric</span><span data-i18n-np>नाराभन्दा अघि रसिद</span></h2>
+            </div>
+            <p class="section-intro">
+              <span data-i18n-en>Designed for the stories you want to publish next: each file can hold source references, response status, and verification notes.</span>
+              <span data-i18n-np>अर्को प्रकाशित हुने कथाका लागि बनाइएको: प्रत्येक फाइलमा स्रोत, प्रतिक्रिया स्थिति र प्रमाणिकरण नोट राख्न सकिन्छ।</span>
+            </p>
+          </div>
+
+          <div class="evidence-layout">
+            <div class="vault reveal">
+              <div class="vault-row">
+                <div class="case-id">TNN-001</div>
+                <div>
+                  <h3><span data-i18n-en>Procurement Chain Reconstruction</span><span data-i18n-np>खरिद श्रृंखला पुनर्निर्माण</span></h3>
+                  <p><span data-i18n-en>Notice, bid, evaluation, approval, payment, and audit trail.</span><span data-i18n-np>सूचना, बोलपत्र, मूल्यांकन, स्वीकृति, भुक्तानी र अडिट ट्रेल।</span></p>
+                </div>
+                <span class="status"><span data-i18n-en>Verified</span><span data-i18n-np>प्रमाणित</span></span>
+              </div>
+              <div class="vault-row">
+                <div class="case-id">TNN-002</div>
+                <div>
+                  <h3><span data-i18n-en>Administrative Order Crosscheck</span><span data-i18n-np>प्रशासनिक आदेश जाँच</span></h3>
+                  <p><span data-i18n-en>Dates, authority, appeal route, and contradiction markers.</span><span data-i18n-np>मिति, अधिकार, पुनरावेदन मार्ग र विरोधाभास संकेत।</span></p>
+                </div>
+                <span class="status"><span data-i18n-en>Review</span><span data-i18n-np>समीक्षा</span></span>
+              </div>
+              <div class="vault-row">
+                <div class="case-id">TNN-003</div>
+                <div>
+                  <h3><span data-i18n-en>Asset and Influence Map</span><span data-i18n-np>सम्पत्ति र प्रभाव नक्सा</span></h3>
+                  <p><span data-i18n-en>Public filings, company links, family holdings, and conflict checks.</span><span data-i18n-np>सार्वजनिक फाइलिङ, कम्पनी लिंक, पारिवारिक होल्डिङ र स्वार्थ जाँच।</span></p>
+                </div>
+                <span class="status"><span data-i18n-en>Open</span><span data-i18n-np>खुला</span></span>
+              </div>
+            </div>
+
+            <aside class="briefing reveal">
+              <div class="briefing-card">
+                <strong>3x</strong>
+                <span><span data-i18n-en>Every major claim should pass document review, source review, and right-of-reply review.</span><span data-i18n-np>हरेक ठूलो दाबी कागजात समीक्षा, स्रोत समीक्षा र जवाफको अधिकार समीक्षाबाट पास हुनुपर्छ।</span></span>
+              </div>
+              <div class="briefing-card">
+                <strong>0</strong>
+                <span><span data-i18n-en>Anonymous allegations published without corroborating evidence.</span><span data-i18n-np>समर्थक प्रमाणबिना प्रकाशित बेनाम आरोप।</span></span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="method">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker"><span data-i18n-en>Editorial Method</span><span data-i18n-np>सम्पादकीय विधि</span></p>
+            <h2><span data-i18n-en>Harder To Ignore, Harder To Attack</span><span data-i18n-np>बेवास्ता गर्न कठिन, आक्रमण गर्न झन् कठिन</span></h2>
+          </div>
+          <p class="section-intro">
+            <span data-i18n-en>A high-impact investigation site needs style, but it survives on process. This homepage makes the process visible.</span>
+            <span data-i18n-np>प्रभावशाली अनुसन्धान साइटलाई शैली चाहिन्छ, तर टिक्ने आधार प्रक्रिया हो। यो होमपेजले त्यो प्रक्रिया देखाउँछ।</span>
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method reveal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <h3><span data-i18n-en>Document Spine</span><span data-i18n-np>कागजात मेरुदण्ड</span></h3>
+            <p><span data-i18n-en>Every accusation links back to a dated file, quote, dataset, or official response.</span><span data-i18n-np>हरेक आरोप मिति भएको फाइल, उद्धरण, डाटासेट वा आधिकारिक प्रतिक्रियामा फर्किन्छ।</span></p>
+          </article>
+          <article class="method reveal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V6l8-3 8 3v12l-8 3-8-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3><span data-i18n-en>Legal Filter</span><span data-i18n-np>कानुनी फिल्टर</span></h3>
+            <p><span data-i18n-en>Claims are framed as evidence, questions, and verified contradictions instead of reckless certainty.</span><span data-i18n-np>दाबीहरू लापरवाह निष्कर्ष होइन, प्रमाण, प्रश्न र प्रमाणित विरोधाभासका रूपमा राखिन्छन्।</span></p>
+          </article>
+          <article class="method reveal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 7v12m10-12v12M6 19h12M9 11h6M9 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <h3><span data-i18n-en>Timeline Grid</span><span data-i18n-np>समयरेखा ग्रिड</span></h3>
+            <p><span data-i18n-en>Dates expose the hidden sequence: who knew what, when, and what changed after.</span><span data-i18n-np>मितिले लुकेको क्रम खोल्छ: कसले के थाहा पायो, कहिले, र त्यसपछि के बदलियो।</span></p>
+          </article>
+          <article class="method reveal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <h3><span data-i18n-en>Right of Reply</span><span data-i18n-np>जवाफको अधिकार</span></h3>
+            <p><span data-i18n-en>Subjects get clear questions and a visible response window before publication.</span><span data-i18n-np>प्रकाशनअघि सम्बन्धित पक्षले स्पष्ट प्रश्न र देखिने प्रतिक्रिया समय पाउँछ।</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="data">
+        <div class="data-wall">
+          <div class="big-stat reveal">
+            <strong>72h</strong>
+            <span><span data-i18n-en>minimum response window for serious allegations</span><span data-i18n-np>गम्भीर आरोपका लागि न्यूनतम प्रतिक्रिया समय</span></span>
+            <p><span data-i18n-en>Fast design, disciplined reporting. Thunderbolt can look aggressive while remaining procedurally careful.</span><span data-i18n-np>डिजाइन तीव्र, रिपोर्टिङ अनुशासित। थन्डरबोल्ट आक्रामक देखिन सक्छ तर प्रक्रिया सावधानीपूर्वक रहन्छ।</span></p>
+          </div>
+          <div class="chart reveal" aria-label="Investigation readiness chart">
+            <div class="bar"><span>Documents</span><span class="bar-line"><i style="--w: 92%"></i></span><span>92%</span></div>
+            <div class="bar"><span>Timeline</span><span class="bar-line"><i style="--w: 84%"></i></span><span>84%</span></div>
+            <div class="bar"><span>Sources</span><span class="bar-line"><i style="--w: 76%"></i></span><span>76%</span></div>
+            <div class="bar"><span>Reply</span><span class="bar-line"><i style="--w: 68%"></i></span><span>68%</span></div>
+            <div class="bar"><span>Legal</span><span class="bar-line"><i style="--w: 88%"></i></span><span>88%</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="submit">
+        <div class="callout reveal">
+          <div>
+            <h2><span data-i18n-en>Have Documents?</span><span data-i18n-np>कागजात छ?</span></h2>
+            <p><span data-i18n-en>Use this area for your future SecureDrop, encrypted email, WhatsApp tip line, or editorial intake form. Keep it calm, precise, and source-safe.</span><span data-i18n-np>यहाँ भविष्यको SecureDrop, encrypted email, WhatsApp tip line वा editorial intake form राख्न सकिन्छ। यसलाई शान्त, स्पष्ट र स्रोत-सुरक्षित राख्नुहोस्।</span></p>
+          </div>
+          <a class="btn btn-primary" href="mailto:tips@thunderboltnewsnepal.com"><span data-i18n-en>Contact Desk</span><span data-i18n-np>डेस्कमा सम्पर्क</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-mark">
+          <img src="assets/logo.svg" alt="">
+          <span>Thunderbolt News Nepal</span>
+        </div>
+        <p>
+          <span data-i18n-en>Independent investigative homepage concept. Replace placeholder cases with verified reporting before publication.</span>
+          <span data-i18n-np>स्वतन्त्र अनुसन्धानात्मक होमपेज अवधारणा। प्रकाशनअघि placeholder case लाई प्रमाणित रिपोर्टिङले बदल्नुहोस्।</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const body = document.body;
+    const langButtons = document.querySelectorAll("[data-lang]");
+    const savedLang = localStorage.getItem("tnn-lang") || "en";
+
+    function setLanguage(lang) {
+      body.classList.toggle("np", lang === "np");
+      document.documentElement.lang = lang === "np" ? "ne" : "en";
+      langButtons.forEach((button) => {
+        const active = button.dataset.lang === lang;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      localStorage.setItem("tnn-lang", lang);
+    }
+
+    langButtons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    setLanguage(savedLang);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
